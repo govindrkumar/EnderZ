@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="/create_account" method="post" class="form max-w-md mx-auto mt-8 p-4 bg-white shadow-lg rounded-2xl">
+    <img src="{{ url_for('static', path = 'images/image.png') }}" alt="Logo" class="w-24 mx-auto mb-4">
+    <h2 class="font-sans text-center mb-6 font-bold">Create your New Account</h2>
+
+    <label for="name" class="text-gray-700">Name</label>
+    <input type="text" name="name" id="name" class="w-full border border-gray-300 p-2 mb-5 py-3">
+
+    <label for="email" class="tex-gray-700">Email</label>
+    <input type="email" name="email" id="email" class="w-full border border-gray-300 p-2 mb-5 py-3">
+
+    <label for="user" class="block mb-2 text-gray-700">User ID</label>
+    <input type="text" name="user" id="user" class="textinput w-full border border-gray-300 rounded p-2 mb-5 py-3">
+
+    <label for="password" class="block mb-2 text-gray-700">Password</label>
+    <input type="password" name="password" id="password" class="w-full border border-gray-300 rounded p-2 mb-5 py-3">
+
+    <label for="confirm_password" class="text-gray-700">Confirm Password</label>
+    <input type="password" name="confirm_password" id="confirm_password" class="w-full border border-gray-300 rounded p-2 mb-5 py-3" oninput="checkpassword()">
+
+    <button type="submit" class="btn btn-primary px-2"> Create Account </button>
+
+    <h3 class="text-blue-500 font-bold mt-10 hover:underline">
+        <a href="/signup" class="no-underline text-inherit">
+            Already have a account?
+        </a></h3>
+</form>
+
+
+<script>
+    function checkpassword(){
+        let pass = document.getElementById("password").value;
+        let confirm = document.getElementById("confirm_password")
+
+        if (pass != confirm.value){
+            confirm.classList.add("input-error");
+        }
+        else{
+            confirm.classList.remove("input-error"); // password validation.
+        }
+    }
+
+</script>
+
+{% endblock %}

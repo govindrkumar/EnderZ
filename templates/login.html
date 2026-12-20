@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form action="/login_account" method="post" class="form max-w-md mx-auto mt-8 p-4 bg-white shadow-lg rounded-2xl">
+    <img src="{{ url_for('static', path = 'images/image.png') }}" alt="Logo" class="w-24 mx-auto mb-4">
+    <h2 class="font-sans text-center mb-6 font-bold">Login to your Account</h2>
+
+    <label for="user" class="block mb-2 text-gray-700">User ID</label>
+    <input type="text" name="user" id="user" class="textinput w-full border border-gray-300 rounded p-2 mb-5 py-3">
+
+    <label for="password" class="block mb-2 text-gray-700">Password</label>
+    <input type="password" name="password" id="password" class="w-full border border-gray-300 rounded p-2 mb-5 py-3">
+
+    <button type="submit" class="btn btn-primary">Login</button>
+
+    <h3 class="text-blue-500 font-bold mt-10 hover:underline">
+        <a href="/signup" class="no-underline text-inherit">
+            Don't have a account?
+        </a></h3>
+</form>
+{% endblock %}

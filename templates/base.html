@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+        EnderZ
+        {% endblock %}
+    </title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+
+</head>
+<body>
+    <header>
+        <nav class="navbar flex bg-green-500 px-3 py-4 font-bold font-['Helvetica']">
+            <div class="navlinks flex-1 mx-3">EnderZ</div>
+
+            <ul class="navlist flex gap-7 mx-8 shadow-2xl">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Analysis</a></li>
+                <li><a href="#">History</a></li>
+                <li class="relative group">
+                    <a href="#">Account ▾</a>
+                    <ul class="hidden group-hover:block absolute top-full left-0 bg-green-400 rounded py-2 px-2 w-30">
+                        <li><a href="/login">Login</a></li>
+                        <li><a href="#">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+    <main class="px-4">
+        {% block content %}
+        {% endblock %}
+    </main>
+    
+</body>
+</html>
