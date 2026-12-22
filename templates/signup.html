@@ -17,7 +17,14 @@
     <input type="password" name="password" id="password" class="w-full border border-gray-300 rounded p-2 mb-5 py-3">
 
     <label for="confirm_password" class="text-gray-700">Confirm Password</label>
-    <input type="password" name="confirm_password" id="confirm_password" class="w-full border border-gray-300 rounded p-2 mb-5 py-3" oninput="checkpassword()">
+    <input type="password" name="confirm_password" id="confirm_password" 
+    class="w-full border border-gray-300 rounded p-2 mb-5 py-3"
+    hx-post = "/check-password"
+    hx-trigger = "keyup delay:300ms"
+    hx-include = "#password"
+    hx-target = "#pwd-error">
+
+    <div id="pwd-error"></div>
 
     <button type="submit" class="btn btn-primary px-2"> Create Account </button>
 
@@ -28,19 +35,6 @@
 </form>
 
 
-<script>
-    function checkpassword(){
-        let pass = document.getElementById("password").value;
-        let confirm = document.getElementById("confirm_password")
 
-        if (pass != confirm.value){
-            confirm.classList.add("input-error");
-        }
-        else{
-            confirm.classList.remove("input-error"); // password validation.
-        }
-    }
-
-</script>
 
 {% endblock %}
