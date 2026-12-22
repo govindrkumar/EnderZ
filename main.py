@@ -5,6 +5,9 @@ import os
 from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 import psycopg
+from typing import Annotated
+from pydantic import StringConstraints
+from pwdlib import PasswordHash
 
 load_dotenv()
 
@@ -68,6 +71,7 @@ def get_db_connection():
         conninfo = os.getenv("DATABASE_URL")
     )
 
+#this part is gonna create table
 with get_db_connection() as conn:
     with conn.cursor() as cur:
         cur.execute('''
@@ -79,3 +83,25 @@ with get_db_connection() as conn:
         );
         ''')
         conn.commit()
+
+
+# now, let's save some shit
+NonEmptyStr = Annotated[str, StringConstraints(strip_whitespace = True, min_length = 1)]
+
+@app.post("/create_account", response_class = HTMLResponse)
+def create_account(name : Annotated[NonEmptyStr, Form()], email : Annotated[NonEmptyStr, Form()], user : Annotated[NonEmptyStr, Form()], password : Annotated[NonEmptyStr, Form()], request : Request):
+    password_hash = PasswordHash.recommended() #using argon2id
+    hashed_pass = password_hash.hash(password)
+
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("INSERT INTO users(name, email, user_id, password) VALUES (%s, %s, %s, %s);", (name, email, user, hashed_pass))
+            conn.commit()
+    
+    return templates.TemplateResponse(
+        request = request, 
+        name = "welcome_after_signup.html", 
+        context = {
+            "name" : name
+        }
+    )
