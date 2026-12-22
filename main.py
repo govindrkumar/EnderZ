@@ -46,7 +46,8 @@ def check_password(password : str = Form(""), confirm_password : str = Form(""))
         htmlcontent = """
         <p class="text-red-500 text-sm mb-4">
         Password doesn't match, lil bro!
-        </p>
+         </p>
+         <button type="submit" class="btn btn-primary px-2" id="submit_button" hx-swap-oob = "true" disabled> Create Account </button>
         """
         return HTMLResponse(content = htmlcontent, status_code = 200)
 
@@ -55,6 +56,7 @@ def check_password(password : str = Form(""), confirm_password : str = Form(""))
         <p class="text-green-600 text-sm mb-4">
         You did it!
         </p>
+        <button type="submit" class="btn btn-primary px-2" id="submit_button" hx-swap-oob = "true"> Create Account </button>
         """
         return HTMLResponse(content = htmlcontent, status_code = 200)
 
