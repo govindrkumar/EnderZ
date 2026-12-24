@@ -21,7 +21,40 @@
                 </li>
             </ul>
         </nav>
-        
+
+        <span>
+            <form action="/add_expense" method="post" class="max-w-lg mx-auto p-5 bg-white rounded-2xl mt-3">
+
+                <h1 class="block mb-2 text-amber-600 font-extrabold font-['Cursive'] text-xl">Enter your expense detail</h1>
+               
+
+                <label for="user_id" class="block mb-2 text-gray-700">User ID</label>
+                <input type="text" name="user_id" id="user_id" value="{{ request.session.get('user_id') }}" class="w-full border border-gray-300 rounded p-2 mb-5 py-3" readonly>
+
+                <label for="title" class="block mb-2 text-gray-700">Title</label>
+                <input type="text" name="title" id="title" class="w-full border border-gray-300 rounded p-2 mb-5 py-3" required maxlength="80">
+
+                <label for="amount" class="block mb-2 text-gray-700">Enter Amount</label>
+                <input type="number" name="amount" id="amount" class="w-full border border-gray-300 rounded p-2 mb-5 py-3" step="0.01" required>
+
+                <label for="context" class="block mb-2 text-gray-700">Expense type</label>
+                <select name="context" id="context" required class="w-full border border-gray-300 mb-5 p-2 py-3">
+                    <option value="Expense">Expense</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Food">Food</option>
+                    <option value="Education">Education</option>
+                    <option value="Hobby">Hobby</option>
+                    <option value="Movie">Movie</option>
+                </select>
+
+                <label for="expense_date" class="block mb-2 text-gray-700">Expense Date</label>
+                <input type="date" name="expense_date" id="expense_date" class="w-full border border-gray-300 mb-5 p-2 py-3">
+
+                <button type="submit" class="btn btn-primary">Add</button>
+
+            </form>
+        </span>
+
     </main>
 </div>
 {% endblock %}

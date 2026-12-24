@@ -204,13 +204,14 @@ with get_db_connection() as conn:
     with conn.cursor() as cur:
         cur.execute(
             """
-            CREATE TABLE IF NOT EXISTS transactions(
+            CREATE TABLE IF NOT EXISTS transaction_table(
             id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, 
             user_id VARCHAR(200) NOT NULL REFERENCES users(user_id), 
             title VARCHAR(80) NOT NULL,
             amount NUMERIC(10,2) NOT NULL,
             context VARCHAR(300) DEFAULT 'Expense',
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMPTZ
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+            expense_date DATE NOT NULL DEFAULT CURRENT_DATE
             );
             """
         )
