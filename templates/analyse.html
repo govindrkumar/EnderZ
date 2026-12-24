@@ -1,4 +1,26 @@
 {% extends "base.html" %}
 {% block content %}
-{{user}}
+<div class="user_data max-w-screen-sm mx-auto mt-8 p-4 bg-green-300 rounded-2xl">
+    <main>
+        <nav aria-label="Analysis bar" class="font-['Helvetica']">
+            <ul class="menu menu-horizontal w-full p-0 bg-base-100 rounded-none border-black">
+                <li class="flex-1">
+                    <a href="#" class="justify-center rounded-none border-r border-black">Transactions</a>
+                </li>
+
+                <li class="flex-1">
+                    <a href="#" class="justify-center rounded-none border-r border-black">Analysis</a>
+                </li>
+
+                <li class="flex-1">
+                    <a href="#" class="justify-center rounded-none border-r border-black">Reports</a>
+                </li>
+
+                <li class="flex-1">
+                    <a href="#" class="justify-center rounded-none border-r border-black">Export</a>
+                </li>
+            </ul>
+        </nav>
+    </main>
+</div>
 {% endblock %}
