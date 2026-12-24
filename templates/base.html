@@ -20,14 +20,29 @@
             <div class="navlinks flex-1 mx-3">EnderZ</div>
 
             <ul class="navlist flex gap-7 mx-8 shadow-2xl">
-                <li><a href="#">Home</a></li>
+                <li><a href="/">Home</a></li>
                 <li><a href="#">Analysis</a></li>
                 <li><a href="#">History</a></li>
                 <li class="relative group">
                     <a href="#">Account ▾</a>
-                    <ul class="hidden group-hover:block absolute top-full left-0 bg-green-400 rounded py-2 px-2 w-30">
-                        <li><a href="/login">Login</a></li>
-                        <li><a href="#">Logout</a></li>
+                    
+                    <ul class="hidden group-hover:block absolute top-full min-w-max bg-green-400 rounded py-2 px-2 w-40 pb-2 right-0">
+                        {% if request.session.get("user_id") %}
+                            <li class="text-base font-semibold opacity-75 border-b mb-1">
+                                Hi {{ request.session.get("user_id") }} ! 
+                            </li>
+                            <li>
+                                <button hx-post = "/logout" class = "cursor-pointer">logout</button>
+                            </li>
+                        {% else %}
+                            <li>
+                                <a href="/login">login</a>
+                            </li>
+                            <li>
+                                <a href="/signup">signup</a>
+                            </li>
+                        {% endif %}
+
                     </ul>
                 </li>
             </ul>

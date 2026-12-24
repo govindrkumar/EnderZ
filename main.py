@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Request, HTTPException, Form
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 import os
 from fastapi.staticfiles import StaticFiles
@@ -8,10 +8,12 @@ import psycopg
 from typing import Annotated
 from pydantic import StringConstraints
 from pwdlib import PasswordHash
+from starlette.middleware.sessions import SessionMiddleware
 
 load_dotenv()
 
 app = FastAPI()
+app.add_middleware(SessionMiddleware, secret_key = os.getenv("SECRET_KEY"))
 
 app.mount("/static",StaticFiles(directory = "static"), name="static")
 
@@ -139,15 +141,33 @@ def login_account(user : Annotated[NonEmptyStr, Form()], password : Annotated[No
         )
     
     else:
+        request.session["user_id"] = user
         return RedirectResponse(
             url = f"/analyse", status_code = 303
         )
 
 
-@app.get("/analyse", response_class = HTMLResponse)
+@app.get("/analyse",response_class = HTMLResponse)
 def analyse(request : Request):
-    return templates.TemplateResponse(
-        request = request,
-        name = "analyse.html"
-    )
+    user_id = request.session.get("user_id")
+    if not user_id:
+        return RedirectResponse(url = "/login", status_code = 303)
     
+    else:
+        return templates.TemplateResponse(
+            request = request, 
+            name = "analyse.html", 
+            context = {
+                "user" : user_id
+            }
+        )
+    
+
+
+@app.post("/logout")
+def logout(request : Request):
+    request.session.clear()
+    return Response(
+        status_code = 200, 
+        headers = {"HX-Redirect" : "/login"}
+    )
