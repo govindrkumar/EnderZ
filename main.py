@@ -13,7 +13,7 @@ from starlette.middleware.sessions import SessionMiddleware
 load_dotenv()
 
 app = FastAPI()
-app.add_middleware(SessionMiddleware, secret_key = os.getenv("SECRET_KEY"))
+app.add_middleware(SessionMiddleware, secret_key = os.getenv("SECRET_KEY"), max_age = 600)
 
 app.mount("/static",StaticFiles(directory = "static"), name="static")
 
@@ -217,3 +217,22 @@ with get_db_connection() as conn:
         )
         conn.commit()
 
+
+# creating data for insertion
+@app.post("/add_expense")
+def add_expense(request: Request, title : str = Form(...), amount : int = Form(...), context : str = Form(...), expense_date : str = Form(...)):
+    user_id = request.session.get("user_id")
+
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("INSERT INTO transaction_table(user_id, title, amount, context, expense_date) VALUES(%s, %s, %s, %s, %s);", (user_id, title, amount, context, expense_date))
+            conn.commit()
+    
+    return Response(
+        status_code = 200,
+    )
+
+with get_db_connection() as conn:
+    with conn.cursor() as cur:
+        cur.execute("SELECT * FROM transaction_table;")
+        apple = cur.fetchone()

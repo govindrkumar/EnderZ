@@ -23,7 +23,7 @@
         </nav>
 
         <span>
-            <form action="/add_expense" method="post" class="max-w-lg mx-auto p-5 bg-white rounded-2xl mt-3">
+            <form hx-post="/add_expense" method="post" class="max-w-lg mx-auto p-5 bg-white rounded-2xl mt-3" hx-swap="none" hx-on::after-request="if(event.detail.successful) {alert('Expense added!'); this.reset()} ">
 
                 <h1 class="block mb-2 text-amber-600 font-extrabold font-['Cursive'] text-xl">Enter your expense detail</h1>
                
@@ -35,7 +35,7 @@
                 <input type="text" name="title" id="title" class="w-full border border-gray-300 rounded p-2 mb-5 py-3" required maxlength="80">
 
                 <label for="amount" class="block mb-2 text-gray-700">Enter Amount</label>
-                <input type="number" name="amount" id="amount" class="w-full border border-gray-300 rounded p-2 mb-5 py-3" step="0.01" required>
+                <input type="number" name="amount" id="amount" class="w-full border border-gray-300 rounded p-2 mb-5 py-3" step="0.01" required min="0" step="1">
 
                 <label for="context" class="block mb-2 text-gray-700">Expense type</label>
                 <select name="context" id="context" required class="w-full border border-gray-300 mb-5 p-2 py-3">
