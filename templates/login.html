@@ -7,9 +7,17 @@
 
     <label for="user" class="block mb-2 text-gray-700">User ID</label>
     <input type="text" name="user" id="user" class="textinput w-full border border-gray-300 rounded p-2 mb-5 py-3">
+    
+    <div class="text-red-600 text-sm" hx-on::load = "setTimeout(() => this.hidden = true, 5000)">
+        {{error}}
+    </div>
 
     <label for="password" class="block mb-2 text-gray-700">Password</label>
     <input type="password" name="password" id="password" class="w-full border border-gray-300 rounded p-2 mb-5 py-3">
+
+    <div class="text-red-600 text-sm" hx-on::load = "setTimeout(() => this.hidden = true, 5000)">
+        {{ error_2 }}
+    </div>
 
     <button type="submit" class="btn btn-primary">Login</button>
 

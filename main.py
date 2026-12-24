@@ -17,6 +17,8 @@ app.mount("/static",StaticFiles(directory = "static"), name="static")
 
 templates = Jinja2Templates(directory = "templates")
 
+password_hash = PasswordHash.recommended() #using argon2id
+
 @app.get("/", response_class = HTMLResponse)
 def home(request : Request):
     return templates.TemplateResponse(
@@ -90,7 +92,6 @@ NonEmptyStr = Annotated[str, StringConstraints(strip_whitespace = True, min_leng
 
 @app.post("/create_account", response_class = HTMLResponse)
 def create_account(name : Annotated[NonEmptyStr, Form()], email : Annotated[NonEmptyStr, Form()], user : Annotated[NonEmptyStr, Form()], password : Annotated[NonEmptyStr, Form()], request : Request):
-    password_hash = PasswordHash.recommended() #using argon2id
     hashed_pass = password_hash.hash(password)
 
     with get_db_connection() as conn:
@@ -105,3 +106,48 @@ def create_account(name : Annotated[NonEmptyStr, Form()], email : Annotated[NonE
             "name" : name
         }
     )
+
+@app.post("/login_account")
+def login_account(user : Annotated[NonEmptyStr, Form()], password : Annotated[NonEmptyStr, Form()], request : Request):
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT user_id, password FROM users WHERE user_id = %s;",(user,))
+            result = cur.fetchone()
+            
+            #check if result is None
+            if not result:
+                return templates.TemplateResponse(
+                    request = request, 
+                    name = "login.html",
+                    context = {
+                        'error' : 'User does not exist.'
+                    }
+                )
+            
+            hashed_pass = result[1]
+            
+    
+    verified_pass = password_hash.verify(password, hashed_pass)
+
+    if not verified_pass:
+        return templates.TemplateResponse(
+            request = request, 
+            name = "login.html",
+            context = {
+                "error_2" : "Password is wrong. Try again!"
+            }
+        )
+    
+    else:
+        return RedirectResponse(
+            url = f"/analyse", status_code = 303
+        )
+
+
+@app.get("/analyse", response_class = HTMLResponse)
+def analyse(request : Request):
+    return templates.TemplateResponse(
+        request = request,
+        name = "analyse.html"
+    )
+    
