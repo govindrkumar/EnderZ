@@ -21,8 +21,14 @@
 
             <ul class="navlist flex gap-7 mx-8 shadow-2xl">
                 <li><a href="/">Home</a></li>
-                <li><a href="#">Analysis</a></li>
-                <li><a href="#">History</a></li>
+                {% if request.session.get("user_id") %}
+                    <li><a href="/analyse">Analyse</a></li>
+                {% else %}
+                    <li>
+                        <a href="#">Guide</a>
+                    </li>
+                {% endif %}
+                <li><a href="#">Contact</a></li>
                 <li class="relative group">
                     <a href="#">Account ▾</a>
                     
