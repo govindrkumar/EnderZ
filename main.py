@@ -28,19 +28,34 @@ def home(request : Request):
         name = "index.html",
     )
 
-@app.get("/login", response_class = HTMLResponse)
+@app.get("/login")
 def login(request : Request):
-    return templates.TemplateResponse(
-        request = request, 
-        name = "login.html",
-    )
+    user_id = request.session.get("user_id")
+    if user_id:
+        return RedirectResponse(
+            url = "/analyse", status_code = 303
+        )
+    
+    else:
+        return templates.TemplateResponse(
+            request = request, 
+            name = "login.html"
+        )
 
-@app.get("/signup", response_class = HTMLResponse)
+
+@app.get("/signup")
 def signup(request : Request):
-    return templates.TemplateResponse(
-        request = request, 
-        name = "signup.html",
-    )
+    user_id = request.session.get("user_id")
+    if user_id:
+        return RedirectResponse(
+            url = "/analyse", status_code = 303
+        )
+    
+    else:
+        return templates.TemplateResponse(
+            request = request, 
+            name = "signup.html"
+        )
 
 
 # to check the password 
@@ -95,19 +110,29 @@ NonEmptyStr = Annotated[str, StringConstraints(strip_whitespace = True, min_leng
 @app.post("/create_account", response_class = HTMLResponse)
 def create_account(name : Annotated[NonEmptyStr, Form()], email : Annotated[NonEmptyStr, Form()], user : Annotated[NonEmptyStr, Form()], password : Annotated[NonEmptyStr, Form()], request : Request):
     hashed_pass = password_hash.hash(password)
-
-    with get_db_connection() as conn:
-        with conn.cursor() as cur:
-            cur.execute("INSERT INTO users(name, email, user_id, password) VALUES (%s, %s, %s, %s);", (name, email, user, hashed_pass))
-            conn.commit()
     
-    return templates.TemplateResponse(
-        request = request, 
-        name = "welcome_after_signup.html", 
-        context = {
-            "name" : name
-        }
-    )
+    try:
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute("INSERT INTO users(name, email, user_id, password) VALUES (%s, %s, %s, %s);", (name, email, user, hashed_pass))
+                conn.commit()
+
+        return templates.TemplateResponse(
+            request = request, 
+            name = "welcome_after_signup.html", 
+            context = {
+                "name" : name
+            }
+        )
+
+    except psycopg.errors.UniqueViolation:
+        return templates.TemplateResponse(
+            request = request, 
+            name = "signup.html", 
+            context = {
+                "error" : "Email/User already in use!"
+            }
+        )
 
 @app.post("/login_account")
 def login_account(user : Annotated[NonEmptyStr, Form()], password : Annotated[NonEmptyStr, Form()], request : Request):
@@ -141,6 +166,7 @@ def login_account(user : Annotated[NonEmptyStr, Form()], password : Annotated[No
         )
     
     else:
+        request.session.clear()
         request.session["user_id"] = user
         return RedirectResponse(
             url = f"/analyse", status_code = 303
