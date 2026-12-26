@@ -26,3 +26,17 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+ADDITIONAL AI & MACHINE LEARNING RESTRICTION:
+
+Notwithstanding anything to the contrary in the BSD 3-Clause License above, 
+no permission is granted to use this software, its source code, documentation, 
+or any derivative works thereof for the purpose of training, fine-tuning, 
+validating, or evaluating any artificial intelligence (AI), machine learning (ML), 
+or large language model (LLM), whether commercial or non-commercial.
+
+Pursuant to Article 4(3) of the European Union Digital Single Market Directive 
+(Directive (EU) 2019/790), the copyright holder expressly reserves all rights 
+to text and data mining (TDM). Automated scraping, indexing, or ingestion of 
+this repository by AI crawlers or bots is strictly prohibited.
+
