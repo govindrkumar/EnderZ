@@ -313,10 +313,11 @@ def analysis_chart(request : Request):
     # barh, for showing top 10 expenses....
     barhdf = df.sort_values(by="Amount", ascending = False)
 
-    plt.barh(barhdf["Title"].head(10), df["Amount"].head(10))
+    plt.barh(barhdf["Title"].head(10), barhdf["Amount"].head(10))
     plt.title("Top 10 expenses")
-    plt.xlabel("Expense Name")
-    plt.ylabel("Amount Spent")
+    plt.xlabel("Amount Spent")
+    plt.ylabel("Expense Name")
+    plt.gca().invert_yaxis()
 
     buf = io.StringIO()
     plt.savefig(buf, format = "svg", bbox_inches = "tight")
