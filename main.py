@@ -9,6 +9,8 @@ from typing import Annotated
 from pydantic import StringConstraints
 from pwdlib import PasswordHash
 from starlette.middleware.sessions import SessionMiddleware
+import pandas as pd
+import matplotlib.pyplot as plt
 
 load_dotenv()
 
@@ -232,7 +234,30 @@ def add_expense(request: Request, title : str = Form(...), amount : int = Form(.
         status_code = 200,
     )
 
-with get_db_connection() as conn:
-    with conn.cursor() as cur:
-        cur.execute("SELECT * FROM transaction_table;")
-        apple = cur.fetchone()
+
+
+@app.get("/get_expense_table", response_class = HTMLResponse)
+def get_expense_table(request : Request):
+    user_id = request.session.get("user_id")
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT title, amount, context, expense_date FROM transaction_table WHERE user_id = %s;",(user_id,))
+            rows = cur.fetchall()
+            cols = [desc.name for desc in cur.description]
+    
+    df = pd.DataFrame(rows, columns = ["Title", "Amount", "Category", "Date"])
+    df['Amount'] = df['Amount'].astype(float)
+
+    if df.empty:
+        htmlcontent = '<p class = "text-gray-500 mt-3"> No Records. </p>'
+        return HTMLResponse(
+            content = htmlcontent, status_code = 200
+        )
+    
+    else:
+        table_html = df.to_html(index = False, classes = "table table-zebra w-full mt-4 bg-white", border=0, justify="left")
+        return HTMLResponse(
+            content = table_html, status_code = 200
+        )
+
+
