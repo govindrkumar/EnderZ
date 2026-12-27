@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="max-w-md mx-auto mt-8 p-4 bg-yellow-200 shadow-lg rounded-2xl">
+<div class="max-w-md mx-auto mt-8 p-4 bg-slate-200 shadow-lg rounded-2xl">
     <h1 class="text-2xl font-bold text-gray-900 mb-2">
         Contact us
     </h1>
@@ -11,20 +11,33 @@
 
     <!--thingy...-->
 
-    <a href="mailto:govindkumar123gksingh@gmail.com" target="_blank" class="block w-full py-3 px-4 bg-amber-700 text-white font-medium rounded-xl transition mb-3">
-        ✉️ Email me 
+    <a href="mailto:govindkumar123gksingh@gmail.com" target="_blank" class="flex w-full py-3 px-4 bg-amber-700 text-white font-medium rounded-xl transition mb-3 gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+        </svg>
+        Email me 
     </a>
 
-    <a href="https://www.github.com/govindrkumar" target="_blank" class="block w-full py-3 px-4 bg-slate-900 text-white font-medium rounded-xl transition mb-3">
-        👽 Ping on github
+    <a href="https://www.github.com/govindrkumar" target="_blank" class="flex gap-2 w-full py-3 px-4 bg-slate-900 text-white font-medium rounded-xl transition mb-3">
+        <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        Ping on github
     </a>
 
-    <a href="https://www.instagram.com/newtongks" target="_blank" class="block w-full py-3 px-4 bg-pink-600 text-white font-medium rounded-xl transition mb-3">
-        🎈 DM me on instagram
+    <a href="https://www.instagram.com/newtongks" target="_blank" class="flex gap-2 w-full py-3 px-4 bg-pink-600 text-white font-medium rounded-xl transition mb-3">
+        <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        DM me on instagram
     </a>
 
-    <a href="https://www.linkedin.com/in/govindrkumar/" target="_blank" class="block w-full py-3 px-4 bg-blue-600 text-white font-medium rounded-xl transition mb-3">
-        🃏 Be professional
+    <a href="https://www.linkedin.com/in/govindrkumar/" target="_blank" class="flex gap-2 w-full py-3 px-4 bg-blue-600 text-white font-medium rounded-xl transition mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 11v5M8 8v.01M12 16v-5c0-1.1.9-2 2-2s2 .9 2 2v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Be professional on linkedin
     </a>
 </div>
 

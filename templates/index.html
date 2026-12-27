@@ -1,5 +1,35 @@
 {% extends "base.html" %}
 
 {% block content %}
-Hi
+
+<div class="max-w-3xl mx-4 sm:mx-auto mt-12 p-8 sm:p-10 bg-violet-100 rounded-2xl border-2 border-amber-800/30 shadow-md">
+    
+    
+    <h1 class="font-['Grenze_Gotisch'] text-4xl sm:text-5xl font-bold text-red-700 mb-3">
+        EnderZ - A Personal Expense Ledger
+    </h1>
+
+    
+    <p class="font-mono text-lg sm:text-xl text-gray-800 mb-6">
+        An immutable ledger powered by the integrity of PostgreSQL.
+    </p>
+
+    
+    <div class="flex flex-wrap gap-4 mb-8">
+        <a href="/signup" class="btn bg-amber-800 hover:bg-amber-900 text-white border-none font-mono">
+            Open Your Ledger >
+        </a>
+        <a href="/login" class="btn btn-outline border-amber-800 text-amber-900 hover:bg-amber-800 hover:text-white font-mono">
+            Login >
+        </a>
+    </div>
+
+    
+    <div class="grid grid-rows-2 sm:grid-cols-3 gap-3 pt-6 border-t border-amber-800/20 text-sm font-mono text-gray-800">
+        <div>⚡ Zero-JS Architecture</div>
+        <div>🔒 Append-Only History</div>
+        <div>📊 Server-Side Charts</div>
+    </div>
+
+</div>
 {% endblock %}
