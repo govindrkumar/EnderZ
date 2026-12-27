@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 
 load_dotenv()
 
-app = FastAPI()
+app = FastAPI(docs_url = None, redoc_url = None, openapi_url = None)
 app.add_middleware(SessionMiddleware, secret_key = os.getenv("SECRET_KEY"), max_age = 6000)
 
 app.mount("/static",StaticFiles(directory = "static"), name="static")
