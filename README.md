@@ -18,6 +18,11 @@ It's a personal expense tracker. It follows immutable ledger policy inspired fro
 10. StringIO
 11. Starlette.sessions.middleware
 
+## Demo Video
+
+https://github.com/user-attachments/assets/0350292f-d30d-4a23-bf2b-b9ac8ad01351
+
+
 ## Features : 
 1. FastAPI backend providing insane speed. 
 2. HTMX providing js like support directly in html. 
