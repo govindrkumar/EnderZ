@@ -30,15 +30,19 @@ It's a personal expense tracker. It follows immutable ledger policy inspired fro
 
 ## A look into Analysis tab:
 1. Transaction : to add data
+
 ![Transaction](static/images/quickshot_261228_013149.png)
 
 2. Analysis : to see chart like `barh` or `pie`.
+
 ![Analysis](static/images/quickshot_261228_013208.png)
 
 3. Reports : to see history of expenses.
+
 ![Reports](static/images/quickshot_261228_013225.png)
 
 4. Export : to export file in .csv format
+
 ![Export](static/images/quickshot_261228_013232.png)
 
 ## Limitations:
@@ -47,9 +51,24 @@ It's a personal expense tracker. It follows immutable ledger policy inspired fro
 - verification through otp
 
 2. Adding redis
+3. Bad UI/UX. 
+
+## If you want to run it offline:
+**Required setup:**
+1. Have postgresql database url
+2. Add your simple long string
+
+(Check `.env.example`)
+
+```bash
+git clone https://github.com/govindrkumar/EnderZ
+cd EnderZ
+uv sync
+uv run fastapi dev main.py
+```
 
 ## License
-*For the first time, I have made modification in `BSD Clause 3.0 New or Revised License to strict ai models from getting trained on my coding pattern.*
+*For the first time, I have made modification in `BSD Clause 3.0 New or Revised License` to restrict ai models from getting trained on my coding pattern.*
 
 ## Contribution
 Feel free to fork, pull request or make a new project. 
