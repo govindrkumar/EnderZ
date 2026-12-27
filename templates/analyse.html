@@ -29,7 +29,11 @@
                 </li>
 
                 <li class="flex-1">
-                    <a href="#" class="justify-center rounded-none border-r border-black">Export</a>
+                    <a href="#" class="justify-center rounded-none border-r border-black"
+                    hx-get="/analyse"
+                    hx-target="#tab-content"
+                    hx-select="#export_csv"
+                    hx-swap="innerHTML">Export</a>
                 </li>
             </ul>
         </nav>
@@ -73,12 +77,27 @@
         </div>
 
         <div class="hidden">
-            <span id="analyse_chart">
-                hi...babu!
+            <span id="analyse_chart" hx-trigger="load" hx-get="/analysis_chart">
+                <h1 class="font-bold text-amber-600 underline">1. Top 10 Expenses</h1>
+                <p class="font-mono">These are top 10 expenses with their name of where it was spent.</p>
+                <div id="bar_chart"></div>
+                <h1 class="font-bold text-amber-600 underline">2. Category wise-analysis</h1>
+                <p class="font-mono">There are category wise analysis like expense, hobby, food, movies etc.</p>
+                <div id="pie_chart"></div>
+                
             </span>
 
             <span id="expense-table" hx-trigger="load" hx-get = "/get_expense_table">
                 {{ table_html | safe }}
+            </span>
+
+            <span id="export_csv" hx-trigger="load">
+                <h2 class="text-amber-800 text-base md:text-2xl lg:text-4xl font-bold justify-center mt-5">Download in .csv format</h2>
+                <a href="/export_csv">
+                    <button class="btn btn-primary mt-5 align-middle">⬇️ Download</button>
+                </a>
+
+                <p id="error_export_csv" hidden></p>
             </span>
         </div>
 

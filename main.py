@@ -10,12 +10,19 @@ from pydantic import StringConstraints
 from pwdlib import PasswordHash
 from starlette.middleware.sessions import SessionMiddleware
 import pandas as pd
+
+import io, base64
+
+# to save browser from crash...
+import matplotlib
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 
 load_dotenv()
 
 app = FastAPI()
-app.add_middleware(SessionMiddleware, secret_key = os.getenv("SECRET_KEY"), max_age = 600)
+app.add_middleware(SessionMiddleware, secret_key = os.getenv("SECRET_KEY"), max_age = 6000)
 
 app.mount("/static",StaticFiles(directory = "static"), name="static")
 
@@ -235,7 +242,7 @@ def add_expense(request: Request, title : str = Form(...), amount : int = Form(.
     )
 
 
-
+# for generating report 
 @app.get("/get_expense_table", response_class = HTMLResponse)
 def get_expense_table(request : Request):
     user_id = request.session.get("user_id")
@@ -260,4 +267,92 @@ def get_expense_table(request : Request):
             content = table_html, status_code = 200
         )
 
+
+# for exporting csv file
+@app.get("/export_csv")
+def export_csv(request : Request):
+    user_id = request.session.get("user_id")
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT title, amount, context, expense_date FROM transaction_table WHERE user_id = %s;",(user_id,))
+            rows = cur.fetchall()
+    
+    df = pd.DataFrame(rows, columns = ["Title", "Amount", "Category", "Date"])
+    if df.empty:
+        htmlcontent = '<p class = "text-red-600 mt-4" hx-swap-oob = "true" id ="error_export_csv">File is Empty! </p>'
+        return HTMLResponse(
+            content=htmlcontent, status_code = 200
+        )
+    
+    df['Amount'] = df['Amount'].astype(float)
+
+    csv_data = df.to_csv(index = False)
+
+
+    return Response(
+            content = csv_data, 
+            media_type = "text/csv",
+            headers = {
+                "Content-Disposition" : "attachment; filename = expenses.csv"
+            }
+        )
+
+@app.get("/analysis_chart")
+def analysis_chart(request : Request):
+    user_id = request.session.get("user_id")
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT title, amount, context, expense_date FROM transaction_table WHERE user_id = %s;",(user_id,))
+            rows = cur.fetchall()
+    
+    df = pd.DataFrame(rows, columns = ["Title", "Amount", "Category", "Date"])
+    df["Amount"] = df["Amount"].astype(float)
+
+
+    # first graph....
+    # barh, for showing top 10 expenses....
+    barhdf = df.sort_values(by="Amount", ascending = False)
+
+    plt.barh(barhdf["Title"].head(10), df["Amount"].head(10))
+    plt.title("Top 10 expenses")
+    plt.xlabel("Expense Name")
+    plt.ylabel("Amount Spent")
+
+    buf = io.StringIO()
+    plt.savefig(buf, format = "svg", bbox_inches = "tight")
+    plt.close()
+
+    img_bh = buf.getvalue()
+
+    # second graph, pie chart ofc
+    buf1 = io.StringIO()
+    piedf = df.groupby("Category")["Amount"].sum()
+
+    plt.pie(piedf.values, labels = piedf.index, autopct = "%1.1f%%")
+    plt.title("Expense Categories")
+
+    plt.savefig(buf1, format = "svg", bbox_inches = "tight")
+    plt.close()
+    img_pie = buf1.getvalue()
+
+    html_content = f"""
+        <div class="mt-5 space-y-6">
+            <div>
+                <h1 class="font-bold text-amber-600 underline">1. Top 10 Expenses</h1>
+                <p class="font-mono text-sm mb-2">These are top 10 expenses with their name of where it was spent.</p>
+                <div class="bg-white p-3 rounded shadow overflow-x-auto">{img_bh}</div>
+            </div>
+            <div>
+                <h1 class="font-bold text-amber-600 underline">2. Category wise-analysis</h1>
+                <p class="font-mono text-sm mb-2">Category wise analysis like expense, hobby, food, movies etc.</p>
+                <div class="bg-white p-3 rounded shadow overflow-x-auto">{img_pie}</div>
+            </div>
+        </div>
+    
+    """
+
+    return HTMLResponse(
+        content = html_content, status_code = 200
+    )
+    
 
