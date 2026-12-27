@@ -403,3 +403,10 @@ def contact(request : Request):
         request = request, 
         name = "contact.html"
     )
+
+@app.get("/guide", response_class = HTMLResponse)
+def guide(request : Request):
+    return templates.TemplateResponse(
+        request = request, 
+        name = "guide.html"
+    )
