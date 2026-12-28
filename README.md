@@ -72,6 +72,11 @@ uv sync
 uv run fastapi dev main.py
 ```
 
+## Credits
+1. For footer : https://daisyui.com/components/footer/?lang=en
+2. For svg icons : google ai overview
+3. For cloud postgresql : https://console.prisma.io/
+
 ## License
 *For the first time, I have made modification in `BSD Clause 3.0 New or Revised License` to restrict ai models from getting trained on my coding pattern.*
 
