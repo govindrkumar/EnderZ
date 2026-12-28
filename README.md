@@ -78,7 +78,7 @@ uv run fastapi dev main.py
 3. For cloud postgresql : https://console.prisma.io/
 
 ## License
-*For the first time, I have made modification in `BSD Clause 3.0 New or Revised License` to restrict ai models from getting trained on my coding pattern.*
+See `License` for more information. 
 
 ## Contribution
 Feel free to fork, pull request or make a new project. 
